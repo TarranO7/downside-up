@@ -1,0 +1,77 @@
+[gd_scene load_steps=9 format=3 uid="uid://cktojo11jdocb"]
+
+[ext_resource type="Texture2D" uid="uid://ce16ivojorlh2" path="res://scenes/icon.svg" id="1_4gyqm"]
+[ext_resource type="Script" uid="uid://f5oj384c250m" path="res://scenes/enemy.gd" id="1_5uy6h"]
+[ext_resource type="Script" uid="uid://bu6epmebiy12l" path="res://scripts/States/state machine.gd" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://dvcj7ytquqgl0" path="res://scripts/States/enemystates/chase.gd" id="4_5uy6h"]
+[ext_resource type="Script" uid="uid://dk6k3qmmdbx7x" path="res://scripts/States/enemystates/attack.gd" id="5_c4w8v"]
+[ext_resource type="Script" uid="uid://djboqve5bqfy1" path="res://scripts/States/enemystates/idle.gd" id="6_xwavj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi2p4"]
+size = Vector2(20, 17.984062)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+
+[node name="enemy" type="CharacterBody2D"]
+scale = Vector2(0.5201672, 0.5753235)
+script = ExtResource("1_5uy6h")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_4gyqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -3.4763055)
+scale = Vector2(7.219892, 7.6402216)
+shape = SubResource("RectangleShape2D_qi2p4")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+scale = Vector2(0.88626933, 0.52365613)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+visible = false
+position = Vector2(2.8030035, -93.64661)
+scale = Vector2(91.49456, 20.622583)
+shape = SubResource("RectangleShape2D_4gyqm")
+debug_color = Color(0.45665014, 0.5946962, 0, 0.41960785)
+
+[node name="test" type="Label" parent="."]
+offset_left = -445.0
+offset_top = -193.0
+offset_right = -410.32562
+offset_bottom = -170.0
+scale = Vector2(7.3364472, 5.0900445)
+
+[node name="State" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_4ra3w")
+initial_state = NodePath("EnemyIdle")
+metadata/_custom_type_script = "uid://4buqd5fgul6h"
+
+[node name="EnemyChase" type="Node" parent="State" node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_5uy6h")
+enemy = NodePath("../..")
+metadata/_custom_type_script = "uid://dvcj7ytquqgl0"
+
+[node name="EnemyAttack" type="Node" parent="State"]
+script = ExtResource("5_c4w8v")
+metadata/_custom_type_script = "uid://dk6k3qmmdbx7x"
+
+[node name="EnemyIdle" type="Node" parent="State"]
+script = ExtResource("6_xwavj")
+metadata/_custom_type_script = "uid://djboqve5bqfy1"
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(1.9224589, -38.239357)
+scale = Vector2(0.09524843, -0.36822897)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(-20.183628, -89.685776)
+scale = Vector2(91.49456, 20.622583)
+shape = SubResource("RectangleShape2D_4gyqm")
+debug_color = Color(0.95455676, 0.07789897, 0.502383, 0.41960785)
+
+[connection signal="body_entered" from="DetectionArea" to="State/EnemyChase" method="_on_detection_area_body_entered"]
+[connection signal="body_entered" from="DetectionArea" to="State/EnemyIdle" method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="State/EnemyChase" method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="AttackArea" to="State/EnemyChase" method="_on_attack_area_body_entered"]
