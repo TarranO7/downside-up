@@ -42,8 +42,4 @@ func _process(_delta: float) -> void:
 		gravity.gravitydir = 1
 		sprite.flip_v = false
 	
-		
-func take_damage(amount: float) -> void:
-	pass
-	
 	

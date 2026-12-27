@@ -1,6 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://bli62pyqlpwnl"]
+[gd_scene format=3 uid="uid://bli62pyqlpwnl"]
 
-[ext_resource type="Script" uid="uid://bet14rhtp125q" path="res://scenes/menu.gd" id="1_i6lef"]
+[ext_resource type="Script" uid="uid://bet14rhtp125q" path="res://scripts/menu.gd" id="1_i6lef"]
 [ext_resource type="Texture2D" uid="uid://dcoj2rd5b8plh" path="res://assets/white square.png" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://qkostp7vag8w" path="res://assets/planets/planet_01.png" id="2_mhnvy"]
 [ext_resource type="Texture2D" uid="uid://etrn1om2ef00" path="res://assets/player spritesheet.png" id="2_vjb58"]
@@ -10,45 +10,45 @@
 [ext_resource type="Texture2D" uid="uid://hgc3edsvp40e" path="res://assets/planets/planet_11.png" id="6_i6lef"]
 [ext_resource type="FontFile" uid="uid://due8qrkrfp5pd" path="res://assets/xirod font.otf" id="8_13sgg"]
 
-[node name="Menu" type="Node2D"]
+[node name="Menu" type="Node2D" unique_id=219473446]
 script = ExtResource("1_i6lef")
 
-[node name="background" type="Sprite2D" parent="."]
+[node name="background" type="Sprite2D" parent="." unique_id=712055201]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(581, 333.50003)
 scale = Vector2(4.71875, 2.699219)
 texture = ExtResource("1_yqeox")
 
-[node name="planet sprites" type="Node" parent="background"]
+[node name="planet sprites" type="Node" parent="background" unique_id=1873357748]
 
-[node name="planet" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet" type="Sprite2D" parent="background/planet sprites" unique_id=1025544900]
 position = Vector2(486.74997, 147.12498)
 scale = Vector2(0.49300003, 0.38655022)
 texture = ExtResource("2_mhnvy")
 
-[node name="moon" type="Sprite2D" parent="background/planet sprites"]
+[node name="moon" type="Sprite2D" parent="background/planet sprites" unique_id=1301380034]
 position = Vector2(174, 85)
 scale = Vector2(2.609375, 1.90625)
 texture = ExtResource("3_4ytvr")
 
-[node name="planet2" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet2" type="Sprite2D" parent="background/planet sprites" unique_id=1915070534]
 position = Vector2(836, 219.99998)
 rotation = -2.8152173
 scale = Vector2(0.23597802, 0.22760615)
 texture = ExtResource("4_v86rl")
 
-[node name="planet3" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet3" type="Sprite2D" parent="background/planet sprites" unique_id=930336086]
 position = Vector2(467.00003, 475)
 scale = Vector2(0.36841142, 0.32883272)
 texture = ExtResource("5_13sgg")
 
-[node name="planet4" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet4" type="Sprite2D" parent="background/planet sprites" unique_id=162731703]
 position = Vector2(986, 469)
 rotation = 0.32578072
 scale = Vector2(-0.6643017, 0.55730444)
 texture = ExtResource("6_i6lef")
 
-[node name="playButton" type="Button" parent="."]
+[node name="playButton" type="Button" parent="." unique_id=61725289]
 offset_left = 4.0
 offset_top = 181.0
 offset_right = 286.0
@@ -56,7 +56,7 @@ offset_bottom = 301.0
 theme_override_font_sizes/font_size = 42
 text = "PLAY"
 
-[node name="settingsButton" type="Button" parent="."]
+[node name="settingsButton" type="Button" parent="." unique_id=707959221]
 offset_left = 4.0
 offset_top = 300.0
 offset_right = 286.0
@@ -64,7 +64,7 @@ offset_bottom = 420.0
 theme_override_font_sizes/font_size = 42
 text = "SETTINGS"
 
-[node name="quitButton" type="Button" parent="."]
+[node name="quitButton" type="Button" parent="." unique_id=931490116]
 offset_left = 4.0
 offset_top = 419.0
 offset_right = 286.0
@@ -72,7 +72,7 @@ offset_bottom = 539.0
 theme_override_font_sizes/font_size = 42
 text = "QUIT"
 
-[node name="player image" type="Sprite2D" parent="."]
+[node name="player image" type="Sprite2D" parent="." unique_id=707413793]
 top_level = true
 position = Vector2(945, 264)
 rotation = 0.08670139
@@ -82,7 +82,7 @@ texture = ExtResource("2_vjb58")
 region_enabled = true
 region_rect = Rect2(524.1124, 402.6412, 72.88208, 96.46155)
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=231218831]
 modulate = Color(0.55622846, 0.6669465, 1, 1)
 top_level = true
 offset_left = 297.99997

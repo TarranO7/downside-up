@@ -5,6 +5,7 @@ class_name EnemyChase
 var dir : int
 func Enter():
 	print("entered enemychase") #testing
+	sprite.play("chase")
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
 	"""Player has entered the detection area of the enemy"""
@@ -24,8 +25,10 @@ func Update(_delta) -> void:
 	if playerinradius:
 		if player.position.x < enemy.position.x:
 			dir = -1
+			sprite.flip_h = true
 		elif player.position.x > enemy.position.x:
 			dir = 1
+			sprite.flip_h = false
 		else:
 			dir = 0
 		
