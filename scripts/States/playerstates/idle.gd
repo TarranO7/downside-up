@@ -9,6 +9,7 @@ func handle_input(_event: InputEvent):
 func Enter():
 	if not animation_playing:
 		sprite.play("idle")
+	sprite.play("idle")
 	player.velocity.x = 0
 #	print("entered idle")
 

@@ -17,8 +17,11 @@ func Physics_Update(_delta: float):
 
 #debugging
 func Enter():
-	sprite.play("run")
+	if player.is_on_floor():
+		sprite.play("run")
+
 #	print("Entered run")
 	
 func Update(_delta):
-	pass
+	if not animation_playing and player.is_on_floor() or player.is_on_ceiling():
+		sprite.play("run")

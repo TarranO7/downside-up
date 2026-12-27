@@ -10,11 +10,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
 size = Vector2(101, 77)
 
+[sub_resource type="TileSet" id="TileSet_6c1av"]
+
 [node name="Level1" type="Node2D" unique_id=1981413810]
 script = ExtResource("1_dw26h")
 
 [node name="Player" parent="." unique_id=1398435571 instance=ExtResource("1_uwrxv")]
-position = Vector2(104, 188)
+position = Vector2(83, -44)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=281817546]
 position = Vector2(-581, 242)
@@ -53,3 +55,6 @@ scale = Vector2(1.7771627, -0.6053089)
 
 [node name="Key" parent="." unique_id=898845014 instance=ExtResource("4_lrl65")]
 position = Vector2(398, 190)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=578522770]
+tile_set = SubResource("TileSet_6c1av")

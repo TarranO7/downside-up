@@ -149,7 +149,6 @@ scale = Vector2(0.5201672, 0.5753235)
 script = ExtResource("1_5uy6h")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1191850248]
-modulate = Color(1, 0, 0, 1)
 position = Vector2(3.8449173, -17.381525)
 scale = Vector2(6.9689136, 5.1058235)
 sprite_frames = SubResource("SpriteFrames_6c1av")
@@ -215,3 +214,4 @@ debug_color = Color(0.95455676, 0.07789897, 0.502383, 0.41960785)
 [connection signal="body_entered" from="DetectionArea" to="State/EnemyIdle" method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="State/EnemyChase" method="_on_detection_area_body_exited"]
 [connection signal="body_entered" from="AttackArea" to="State/EnemyChase" method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="State/EnemyAttack" method="_on_attack_area_body_exited"]
