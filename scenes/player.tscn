@@ -151,10 +151,12 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521244621]
+visible = false
 position = Vector2(-8.5, 3)
 shape = SubResource("RectangleShape2D_u8vuu")
 
 [node name="test" type="Label" parent="." unique_id=787783693]
+visible = false
 offset_left = 20.0
 offset_top = -11.0
 offset_right = 60.0
