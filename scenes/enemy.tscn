@@ -193,7 +193,6 @@ metadata/_custom_type_script = "uid://dvcj7ytquqgl0"
 
 [node name="EnemyAttack" type="Node" parent="State" unique_id=1026266517 node_paths=PackedStringArray("enemy", "sprite")]
 script = ExtResource("5_c4w8v")
-movement_speed = null
 enemy = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 

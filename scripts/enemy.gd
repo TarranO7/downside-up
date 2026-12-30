@@ -8,5 +8,6 @@ func _physics_process(_delta: float) -> void:
 	$test.text = "Enemy velocity: " + str(velocity) #testing purposes
 
 	if playerglobs.hurt:
+		$Sprite2D.play("attack")
 		await get_tree().create_timer(2.5).timeout
 		position = spawnpoint

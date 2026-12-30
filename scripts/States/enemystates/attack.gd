@@ -8,7 +8,7 @@ func Enter() -> void:
 	
 
 
-func _on_attack_area_body_exited(body: Node2D) -> void:
+func _on_attack_area_body_exited() -> void:
 	Transitioned.emit(self, "EnemyChase") #back to chase
 
 
@@ -18,4 +18,5 @@ func _on_attack_area_body_entered(body: Node2D) -> void:
 		sprite.play("attack") #play attack animation
 		playerglobs.has_key = false
 		playerglobs.hurt = true
+		_on_attack_area_body_exited()
 		print("reset player")

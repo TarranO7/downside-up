@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://b8ciqrphhwwi6" path="res://scripts/Player/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://etrn1om2ef00" path="res://assets/player spritesheet.png" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://bu6epmebiy12l" path="res://scripts/States/state machine.gd" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://mmv75nctpfr4" path="res://scenes/hud.tscn" id="3_fjrip"]
 [ext_resource type="Script" uid="uid://bru3fdo1ommpq" path="res://scripts/States/playerstates/idle.gd" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://dm3yy6oyyqwvh" path="res://scripts/States/playerstates/run.gd" id="5_qlg0r"]
 [ext_resource type="Script" uid="uid://bosxy6mxu5cba" path="res://scripts/States/playerstates/jump.gd" id="6_tuyoq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
+size = Vector2(57, 66)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("2_tuyoq")
@@ -135,13 +139,22 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
-size = Vector2(57, 66)
-
 [node name="Player" type="CharacterBody2D" unique_id=2078984780 groups=["player"]]
 script = ExtResource("1_g2els")
 metadata/_edit_horizontal_guides_ = [36.0]
 metadata/_edit_vertical_guides_ = [21.0]
+
+[node name="test" type="Label" parent="." unique_id=787783693]
+visible = false
+offset_left = 20.0
+offset_top = -11.0
+offset_right = 60.0
+offset_bottom = 12.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521244621]
+visible = false
+position = Vector2(-8.5, 3)
+shape = SubResource("RectangleShape2D_u8vuu")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=135048651]
 
@@ -160,21 +173,8 @@ sprite_frames = SubResource("SpriteFrames_fulsm")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Camera2D" type="Camera2D" parent="Sprite2D" unique_id=1024163800]
-position = Vector2(13.542401, 2.360737)
-scale = Vector2(1.9346287, 2.360737)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521244621]
-visible = false
-position = Vector2(-8.5, 3)
-shape = SubResource("RectangleShape2D_u8vuu")
-
-[node name="test" type="Label" parent="." unique_id=787783693]
-visible = false
-offset_left = 20.0
-offset_top = -11.0
-offset_right = 60.0
-offset_bottom = 12.0
+[node name="GUI" parent="." unique_id=94883244 instance=ExtResource("3_fjrip")]
+position = Vector2(64, 8)
 
 [node name="State" type="Node" parent="." unique_id=1967298837 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_dqkch")

@@ -17,9 +17,11 @@ func _process(delta: float) -> void:
 	if not playerglobs.has_key: #doesnt have key
 		$Key/AnimatedSprite2D.show()
 		$Key/"PICK UP KEY".show()
+		$keybarrier/barrier.disabled = false
 	else: #does
 		$Key/AnimatedSprite2D.hide()
 		$Key/"PICK UP KEY".set_text("NICE")
+		$keybarrier/barrier.disabled = true
 		await get_tree().create_timer(2).timeout
 		$Key/"PICK UP KEY".hide()
 		
