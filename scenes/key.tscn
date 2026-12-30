@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c8kv86nh7r6b7"]
 
+[ext_resource type="Script" uid="uid://mufxopyijcs6" path="res://scenes/key.gd" id="1_fttkb"]
 [ext_resource type="Texture2D" uid="uid://bcwlqnfmwwnca" path="res://assets/Key sprites/Key 15/Key 15 - GOLD - Spritesheet.png" id="1_yk2u2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6c1av"]
@@ -350,14 +351,18 @@ animations = [{
 
 [node name="Key" type="Node2D" unique_id=898845014]
 scale = Vector2(1.4065189, 1.3740747)
+script = ExtResource("1_fttkb")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=86944622]
+[node name="pickup range" type="Area2D" parent="." unique_id=86944622]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1627045738]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickup range" unique_id=1627045738]
 shape = SubResource("CapsuleShape2D_6c1av")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2098822337]
 position = Vector2(-2, 0)
 scale = Vector2(1.0333333, 1)
 sprite_frames = SubResource("SpriteFrames_6c1av")
+autoplay = "default"
 frame_progress = 0.11083011
+
+[connection signal="body_entered" from="pickup range" to="." method="_on_pickup_range_body_entered"]

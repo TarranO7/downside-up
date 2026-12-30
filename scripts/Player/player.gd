@@ -41,5 +41,17 @@ func _process(_delta: float) -> void:
 	else:
 		gravity.gravitydir = 1
 		sprite.flip_v = false
+		
+	if playerglobs.hurt:
+		playerglobs.hurt = false
+		set_physics_process(false)
+		$CanvasLayer/death.show()
+		await get_tree().create_timer(0.5).timeout
+		$CanvasLayer/death.hide()
+		await get_tree().create_timer(1.5).timeout
+		set_physics_process(true)
+		position = playerglobs.spawnpoint
+		
+		
 	
 	
