@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8kv86nh7r6b7"]
 
-[ext_resource type="Script" uid="uid://mufxopyijcs6" path="res://scenes/key.gd" id="1_fttkb"]
+[ext_resource type="Script" uid="uid://mufxopyijcs6" path="res://scripts/key.gd" id="1_fttkb"]
 [ext_resource type="Texture2D" uid="uid://bcwlqnfmwwnca" path="res://assets/Key sprites/Key 15/Key 15 - GOLD - Spritesheet.png" id="1_yk2u2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6c1av"]

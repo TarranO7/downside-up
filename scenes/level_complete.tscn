@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://4va4x107tl7k"]
+
+[ext_resource type="Texture2D" uid="uid://dcoj2rd5b8plh" path="res://assets/white square.png" id="1_1r4r6"]
+[ext_resource type="Script" uid="uid://ldwf1587v6mn" path="res://scripts/level_complete.gd" id="1_jv7kj"]
+[ext_resource type="Texture2D" uid="uid://qkostp7vag8w" path="res://assets/planets/planet_01.png" id="2_jv7kj"]
+[ext_resource type="Texture2D" uid="uid://cwfg4s7a8uk5u" path="res://assets/planets/moon_01.png" id="3_1e78d"]
+[ext_resource type="Texture2D" uid="uid://canl8i8l7j1is" path="res://assets/planets/planet_02.png" id="4_w7a7f"]
+[ext_resource type="Texture2D" uid="uid://blo85i0svw7m7" path="res://assets/planets/planet_07.png" id="5_nkf6u"]
+[ext_resource type="Texture2D" uid="uid://hgc3edsvp40e" path="res://assets/planets/planet_11.png" id="6_yuqio"]
+[ext_resource type="FontFile" uid="uid://due8qrkrfp5pd" path="res://assets/xirod font.otf" id="7_jyx0s"]
+
+[node name="Level_complete" type="Node2D" unique_id=1937667262]
+script = ExtResource("1_jv7kj")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1174228687]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(581, 333.50003)
+scale = Vector2(4.71875, 2.699219)
+texture = ExtResource("1_1r4r6")
+
+[node name="planet sprites" type="Node" parent="background" unique_id=1355397015]
+
+[node name="planet" type="Sprite2D" parent="background/planet sprites" unique_id=1342515472]
+position = Vector2(486.74997, 147.12498)
+scale = Vector2(0.49300003, 0.38655022)
+texture = ExtResource("2_jv7kj")
+
+[node name="moon" type="Sprite2D" parent="background/planet sprites" unique_id=1784501206]
+position = Vector2(174, 85)
+scale = Vector2(2.609375, 1.90625)
+texture = ExtResource("3_1e78d")
+
+[node name="planet2" type="Sprite2D" parent="background/planet sprites" unique_id=222218745]
+position = Vector2(836, 219.99998)
+rotation = -2.8152173
+scale = Vector2(0.23597802, 0.22760615)
+texture = ExtResource("4_w7a7f")
+
+[node name="planet3" type="Sprite2D" parent="background/planet sprites" unique_id=75290294]
+position = Vector2(467.00003, 475)
+scale = Vector2(0.36841142, 0.32883272)
+texture = ExtResource("5_nkf6u")
+
+[node name="planet4" type="Sprite2D" parent="background/planet sprites" unique_id=1953107431]
+position = Vector2(986, 469)
+rotation = 0.32578072
+scale = Vector2(-0.6643017, 0.55730444)
+texture = ExtResource("6_yuqio")
+
+[node name="levelcomplete" type="Label" parent="." unique_id=861676638]
+offset_left = 302.00003
+offset_top = 260.0
+offset_right = 660.0
+offset_bottom = 293.0
+scale = Vector2(1.5774277, 1.632689)
+theme_override_fonts/font = ExtResource("7_jyx0s")
+theme_override_font_sizes/font_size = 27
+text = "LEVEL COMPLETE"
+
+[node name="menu" type="Button" parent="." unique_id=418618046]
+offset_left = 456.0
+offset_top = 338.0
+offset_right = 642.0
+offset_bottom = 366.0
+theme_override_colors/icon_normal_color = Color(0, 0.7176471, 1, 1)
+theme_override_colors/icon_focus_color = Color(0, 0.7176471, 1, 1)
+theme_override_fonts/font = ExtResource("7_jyx0s")
+text = "BACK TO LEVELS"
+
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]

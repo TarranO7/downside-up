@@ -1,5 +1,6 @@
 extends Node2D
 @onready var activated = false
+
 func _ready() -> void:
 	playerglobs.spawnpoint = Vector2(0,0)
 	playerglobs.has_key = false #ensure key is not picked up on start
@@ -13,6 +14,7 @@ func _process(delta: float) -> void:
 		$runLabel.set_text("DODGE!!!")
 		$Key/"PICK UP KEY".set_text("PICK UP KEY\nV")
 		activated = false
+		playerglobs.has_key = false
 	#showing key or not
 	if not playerglobs.has_key: #doesnt have key
 		$Key/AnimatedSprite2D.show()
@@ -25,6 +27,14 @@ func _process(delta: float) -> void:
 		await get_tree().create_timer(2).timeout
 		$Key/"PICK UP KEY".hide()
 		
+	if playerglobs.level_complete:
+		playerglobs.level_complete = false
+		if 2 not in playerglobs.unlocked_levels:
+			var main = get_tree().current_scene
+			playerglobs.unlocked_levels.append(2)
+			var completescreen = preload("res://scenes/level_complete.tscn").instantiate()
+			queue_free()
+			main.add_child(completescreen)
 
 
 	

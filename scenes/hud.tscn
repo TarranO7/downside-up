@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mmv75nctpfr4"]
 
 [ext_resource type="Texture2D" uid="uid://0txoje2arxrc" path="res://assets/Key sprites/Key 8/GOLD/Key 8 - GOLD - frame0000.png" id="1_efmwq"]
-[ext_resource type="Script" uid="uid://c1mwwdm7qfr3t" path="res://scenes/hud.gd" id="1_oo0fn"]
+[ext_resource type="Script" uid="uid://c1mwwdm7qfr3t" path="res://scripts/hud.gd" id="1_oo0fn"]
 
 [node name="hud" type="Node2D" unique_id=94883244]
 script = ExtResource("1_oo0fn")
