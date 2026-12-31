@@ -1,12 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://kdjkqy7ib5jh"]
+[gd_scene format=3 uid="uid://bemxxuf0swrpp"]
 
-[ext_resource type="Script" uid="uid://1r6nanhe4x6p" path="res://scenes/level_selection.gd" id="1_efsdc"]
+[ext_resource type="Script" uid="uid://1r6nanhe4x6p" path="res://scripts/level_selection.gd" id="1_efsdc"]
 [ext_resource type="Texture2D" uid="uid://dcoj2rd5b8plh" path="res://assets/white square.png" id="1_rcujv"]
 [ext_resource type="Texture2D" uid="uid://qkostp7vag8w" path="res://assets/planets/planet_01.png" id="2_efsdc"]
 [ext_resource type="Texture2D" uid="uid://cwfg4s7a8uk5u" path="res://assets/planets/moon_01.png" id="3_0rqca"]
 [ext_resource type="Texture2D" uid="uid://canl8i8l7j1is" path="res://assets/planets/planet_02.png" id="4_2wv3l"]
 [ext_resource type="Texture2D" uid="uid://blo85i0svw7m7" path="res://assets/planets/planet_07.png" id="5_ujbu7"]
 [ext_resource type="Texture2D" uid="uid://hgc3edsvp40e" path="res://assets/planets/planet_11.png" id="6_e545p"]
+[ext_resource type="FontFile" uid="uid://due8qrkrfp5pd" path="res://assets/xirod font.otf" id="8_0rqca"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qy6r0"]
 bg_color = Color(0.41788244, 0.57394624, 1, 1)
@@ -15,45 +16,45 @@ border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
 
-[node name="LevelSelection" type="Node2D"]
+[node name="LevelSelection" type="Node2D" unique_id=1041203090]
 script = ExtResource("1_efsdc")
 
-[node name="background" type="Sprite2D" parent="."]
+[node name="background" type="Sprite2D" parent="." unique_id=1975977198]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(581, 333.50003)
 scale = Vector2(4.71875, 2.699219)
 texture = ExtResource("1_rcujv")
 
-[node name="planet sprites" type="Node" parent="background"]
+[node name="planet sprites" type="Node" parent="background" unique_id=54043078]
 
-[node name="planet" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet" type="Sprite2D" parent="background/planet sprites" unique_id=1606861294]
 position = Vector2(486.74997, 147.12498)
 scale = Vector2(0.49300003, 0.38655022)
 texture = ExtResource("2_efsdc")
 
-[node name="moon" type="Sprite2D" parent="background/planet sprites"]
+[node name="moon" type="Sprite2D" parent="background/planet sprites" unique_id=1477351334]
 position = Vector2(174, 85)
 scale = Vector2(2.609375, 1.90625)
 texture = ExtResource("3_0rqca")
 
-[node name="planet2" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet2" type="Sprite2D" parent="background/planet sprites" unique_id=419053595]
 position = Vector2(836, 219.99998)
 rotation = -2.8152173
 scale = Vector2(0.23597802, 0.22760615)
 texture = ExtResource("4_2wv3l")
 
-[node name="planet3" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet3" type="Sprite2D" parent="background/planet sprites" unique_id=1179575926]
 position = Vector2(467.00003, 475)
 scale = Vector2(0.36841142, 0.32883272)
 texture = ExtResource("5_ujbu7")
 
-[node name="planet4" type="Sprite2D" parent="background/planet sprites"]
+[node name="planet4" type="Sprite2D" parent="background/planet sprites" unique_id=380442249]
 position = Vector2(986, 469)
 rotation = 0.32578072
 scale = Vector2(-0.6643017, 0.55730444)
 texture = ExtResource("6_e545p")
 
-[node name="level1" type="Button" parent="."]
+[node name="level1" type="Button" parent="." unique_id=1553724151]
 offset_left = 41.0
 offset_top = 52.0
 offset_right = 100.0
@@ -62,7 +63,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_qy6r0")
 text = "1"
 
-[node name="level2" type="Button" parent="."]
+[node name="level2" type="Button" parent="." unique_id=1526673224]
 offset_left = 142.0
 offset_top = 148.0
 offset_right = 201.0
@@ -71,7 +72,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_qy6r0")
 text = "2"
 
-[node name="level3" type="Button" parent="."]
+[node name="level3" type="Button" parent="." unique_id=992683751]
 offset_left = 317.0
 offset_top = 108.0
 offset_right = 376.0
@@ -80,7 +81,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_qy6r0")
 text = "3"
 
-[node name="level4" type="Button" parent="."]
+[node name="level4" type="Button" parent="." unique_id=1953689969]
 offset_left = 394.0
 offset_top = 224.0
 offset_right = 453.0
@@ -89,7 +90,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_qy6r0")
 text = "4"
 
-[node name="level5" type="Button" parent="."]
+[node name="level5" type="Button" parent="." unique_id=2097335142]
 offset_left = 507.0
 offset_top = 229.0
 offset_right = 566.0
@@ -98,8 +99,19 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_qy6r0")
 text = "5"
 
+[node name="back" type="Button" parent="." unique_id=1273663601]
+offset_left = 14.000001
+offset_top = 570.0
+offset_right = 85.0
+offset_bottom = 601.0
+scale = Vector2(1.3399141, 1.595284)
+theme_override_fonts/font = ExtResource("8_0rqca")
+theme_override_font_sizes/font_size = 20
+text = "RETURN"
+
 [connection signal="pressed" from="level1" to="." method="_on_level_1_pressed"]
 [connection signal="pressed" from="level2" to="." method="_on_level_2_pressed"]
 [connection signal="pressed" from="level3" to="." method="_on_level_3_pressed"]
 [connection signal="pressed" from="level4" to="." method="_on_level_4_pressed"]
 [connection signal="pressed" from="level5" to="." method="_on_level_5_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]
