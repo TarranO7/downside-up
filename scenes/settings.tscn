@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cqgonw7d4cyyb"]
+
+[ext_resource type="Script" uid="uid://ec86qgmtawe6" path="res://scenes/settings.gd" id="1_r6d6q"]
+[ext_resource type="FontFile" uid="uid://due8qrkrfp5pd" path="res://assets/xirod font.otf" id="2_6wm04"]
+
+[node name="Settings" type="Node2D" unique_id=386857666]
+script = ExtResource("1_r6d6q")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=382402511]
+offset_left = -701.0
+offset_top = -420.0
+offset_right = 731.0
+offset_bottom = 475.0
+color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1515526303]
+
+[node name="return" type="Button" parent="." unique_id=2117056914]
+offset_left = -551.0
+offset_top = 253.0
+offset_right = -420.0
+offset_bottom = 286.0
+theme_override_fonts/font = ExtResource("2_6wm04")
+theme_override_font_sizes/font_size = 20
+text = "RETURN"
+
+[node name="Label" type="Label" parent="." unique_id=424584568]
+offset_left = -163.0
+offset_top = -302.0
+offset_right = 163.0
+offset_bottom = -247.0
+theme_override_fonts/font = ExtResource("2_6wm04")
+theme_override_font_sizes/font_size = 45
+text = "SETTINGS"
+
+[connection signal="pressed" from="return" to="." method="_on_return_pressed"]
