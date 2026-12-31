@@ -9,10 +9,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if playerglobs.hurt:
 		$runLabel.set_text("BRUTAL")
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(1.5).timeout
 		$runLabel.hide()
 		$runLabel.set_text("DODGE!!!")
-		$Key/"PICK UP KEY".set_text("PICK UP KEY\nV")
 		activated = false
 		playerglobs.has_key = false
 	#showing key or not
@@ -22,9 +21,7 @@ func _process(delta: float) -> void:
 		$keybarrier/barrier.disabled = false
 	else: #does
 		$Key/AnimatedSprite2D.hide()
-		$Key/"PICK UP KEY".set_text("NICE")
 		$keybarrier/barrier.disabled = true
-		await get_tree().create_timer(2).timeout
 		$Key/"PICK UP KEY".hide()
 		
 	if playerglobs.level_complete:
